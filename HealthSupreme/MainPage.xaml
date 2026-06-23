@@ -9,7 +9,6 @@
                 HeightRequest="185"
                 Aspect="AspectFit"
                 SemanticProperties.Description="dot net bot in a submarine number ten" />
-
             <StackLayout Orientation="Horizontal" Spacing="5" HorizontalOptions="Center">
                 <ImageButton
                     Style="{x:StaticResource mainMenuButtons}"
@@ -22,19 +21,17 @@
                         Style="{x:StaticResource mainMenuButtons}"
                         SemanticProperties.Hint="Log today's workout"
                         Clicked="WorkoutBtn_Clicked"/>
-                <Button x:Name="WeightBtn"
-                        Text="Log Weight"
+                <ImageButton x:Name="MeasurementBtn"
+                        Source="measurement_icon.png"
+                        Style="{x:StaticResource mainMenuButtons}"
                         SemanticProperties.Hint="Log your weight"
-                        Clicked="WeightBtn_Clicked"
-                        HorizontalOptions="Center"/>
-                <Button x:Name="ProfileBtn"
-                        Text="Profile"
+                        Clicked="WeightBtn_Clicked"/>
+                <ImageButton x:Name="ProfileBtn"
+                        Source="profile_icon.png"
+                        Style="{x:StaticResource mainMenuButtons}"
                         SemanticProperties.Hint="Check your profile"
-                        Clicked="ProfileBtn_Clicked"
-                        HorizontalOptions="Center"/>
-
+                        Clicked="ProfileBtn_Clicked"/>
             </StackLayout>
-            
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
