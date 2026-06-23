@@ -10,10 +10,11 @@
                 Aspect="AspectFit"
                 SemanticProperties.Description="dot net bot in a submarine number ten" />
 
-            <StackLayout Orientation="Horizontal" Spacing="10" HorizontalOptions="Center">
-                <Button
+            <StackLayout Orientation="Horizontal" Spacing="5" HorizontalOptions="Center">
+                <ImageButton
+                    Style="{x:StaticResource mainMenuButtons}"
                     x:Name="FoodBtn"
-                    Text="Log Food" 
+                    Source="food_icon.png"
                     SemanticProperties.Hint="Log your food for the day"
                     Clicked="FoodBtn_Clicked"
                     HorizontalOptions="Center"/>
