@@ -3,35 +3,5 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="HealthSupreme.MainPage">
     <ScrollView>
-        <VerticalStackLayout Padding="30,0" Spacing="25">
-            <Image
-                Source="dotnet_bot.png"
-                HeightRequest="185"
-                Aspect="AspectFit"
-                SemanticProperties.Description="dot net bot in a submarine number ten" />
-            <StackLayout Orientation="Horizontal" Spacing="5" HorizontalOptions="Center">
-                <ImageButton
-                    Style="{x:StaticResource mainMenuButtons}"
-                    x:Name="FoodBtn"
-                    Source="food_icon.png"
-                    SemanticProperties.Hint="Log your food for the day"
-                    Clicked="FoodBtn_Clicked"/>
-                <ImageButton x:Name="WorkoutBtn"
-                        Source="workout_icon.png"
-                        Style="{x:StaticResource mainMenuButtons}"
-                        SemanticProperties.Hint="Log today's workout"
-                        Clicked="WorkoutBtn_Clicked"/>
-                <ImageButton x:Name="MeasurementBtn"
-                        Source="measurement_icon.png"
-                        Style="{x:StaticResource mainMenuButtons}"
-                        SemanticProperties.Hint="Log your weight"
-                        Clicked="WeightBtn_Clicked"/>
-                <ImageButton x:Name="ProfileBtn"
-                        Source="profile_icon.png"
-                        Style="{x:StaticResource mainMenuButtons}"
-                        SemanticProperties.Hint="Check your profile"
-                        Clicked="ProfileBtn_Clicked"/>
-            </StackLayout>
-        </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

@@ -5,10 +5,18 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:HealthSupreme"
     Title="HealthSupreme">
-
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
-
+    <TabBar>
+        <!--<Tab Title="Log Food" Icon="food_icon.png">
+            <ShellContent></ShellContent>
+        </Tab>-->
+        <Tab Title="Log Training" Icon="workout_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate local:Calendar}"/>
+        </Tab>
+       <!-- <Tab Title="Log Measurements" Icon="measurement_icon.png">
+            <ShellContent></ShellContent>
+        </Tab>-->
+        <Tab Title="Profile" Icon="profile_icon.png">
+            <ShellContent ContentTemplate="{DataTemplate local:Profile}"/>
+        </Tab>
+    </TabBar>
 </Shell>
