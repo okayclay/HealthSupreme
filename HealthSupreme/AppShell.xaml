@@ -10,13 +10,13 @@
             <ShellContent></ShellContent>
         </Tab>-->
         <Tab Title="Log Training" Icon="workout_icon.png">
-            <ShellContent ContentTemplate="{DataTemplate local:Calendar}"/>
+            <ShellContent ContentTemplate="{DataTemplate local:AddTraining}"/>
         </Tab>
        <!-- <Tab Title="Log Measurements" Icon="measurement_icon.png">
             <ShellContent></ShellContent>
         </Tab>-->
         <Tab Title="Profile" Icon="profile_icon.png">
-            <ShellContent ContentTemplate="{DataTemplate local:Profile}"/>
+            <ShellContent ContentTemplate="{DataTemplate local:ProfileFlyout}"/>
         </Tab>
     </TabBar>
 </Shell>

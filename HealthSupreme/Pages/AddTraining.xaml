@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HealthSupreme.AddTraining">
+    <Grid RowDefinitions="100, *"
+          ColumnDefinitions=".75*, .25*"
+          RowSpacing="10" ColumnSpacing="10">
+        <Image Grid.ColumnSpan="2"
+               Source="workout_icon.png"/>
+        <CollectionView Grid.Row="2" Grid.ColumnSpan="2">
+            <CollectionView.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>Deadlifts</x:String>
+                    <x:String>Squats</x:String>
+                    <x:String>Standing Calf Raises</x:String>
+                    <x:String>Leg Extensions</x:String>
+                    <x:String>Leg Curls</x:String>
+                    <x:String>Walking Lunges</x:String>
+                    <x:String>Bulgarian Split Squat</x:String>
+                    <x:String>Hip Adduction</x:String>
+                    <x:String>Hip Abduction</x:String>
+                    <x:String>Seated Calf Raises</x:String>
+                    <x:String>Skull crushers</x:String>
+                    <x:String>Bicep Curl</x:String>
+                    <x:String>Lat Pulldown</x:String>
+                    <x:String>Bent Over Row</x:String>
+                    <x:String>Preacher Curl</x:String>
+                    <x:String>Seated Row</x:String>
+                    <x:String>Superman Curls</x:String>
+                    <x:String>Overhead Press</x:String>
+                    <x:String>Crunches</x:String>
+                    <x:String>Situps</x:String>
+                    <x:String>Leg Raises</x:String>
+                    <x:String>Back Extension</x:String>
+                    <x:String>Run</x:String>
+                    <x:String>Starimaster</x:String>
+                    <x:String>Elliptical</x:String>
+                    <x:String>Row Machine</x:String>
+                    <x:String>Walk</x:String>
+                </x:Array>
+            </CollectionView.ItemsSource>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Grid Padding="5">
+                            <Frame>
+                                <Label Text="{Binding .}" FontSize="24"/>
+                            </Frame>
+                        </Grid>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
