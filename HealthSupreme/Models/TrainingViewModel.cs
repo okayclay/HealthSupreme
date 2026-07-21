@@ -1,5 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.Input;
+using System.Diagnostics;
 
 namespace HealthSupreme.Models
 {
@@ -26,10 +28,9 @@ namespace HealthSupreme.Models
         }
     }
 
-    public class TrainingViewModel : INotifyPropertyChanged
+    public partial class TrainingViewModel : ViewModel
     {
         public ObservableCollection<Exercise> Exercises { get; set; }
-        public event PropertyChangedEventHandler? PropertyChanged;
 
         public TrainingViewModel()
         {
@@ -67,6 +68,19 @@ namespace HealthSupreme.Models
             Exercises.Add(new Exercise("Dips", 0, 4, 4));
             Exercises.Add(new Exercise("Run", distance: 3.1, time: new TimeOnly(0, 32, 0)));
             Exercises.Add(new Exercise("Run", distance: 6.2, time: new TimeOnly(1, 06, 0)));
+        }
+
+        [RelayCommand]
+        async Task SwitchTo(string s)
+        {
+            try
+            {
+                await Shell.Current.GoToAsync(s);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine(string.Format("Error - TrainingViewModel - SwitchTo\nMessage: {0} - Inner Exception: {1}", ex.Message, ex.InnerException));
+            }
         }
     }
 }

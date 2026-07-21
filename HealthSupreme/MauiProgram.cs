@@ -1,4 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
+using CommunityToolkit.Maui;
+using HealthSupreme.Models;
+using HealthSupreme.Pages;
 
 namespace HealthSupreme
 {
@@ -7,18 +10,22 @@ namespace HealthSupreme
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
-            builder
-                .UseMauiApp<App>()
-                .ConfigureFonts(fonts =>
-                {
-                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                    fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-                });
-
+            builder.UseMauiApp<App>().ConfigureFonts(fonts =>
+            {
+                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+            }).UseMauiCommunityToolkit();
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
+            builder.Services.AddSingleton<AddTraining>();
+            builder.Services.AddSingleton<TrainingViewModel>();
+
+            builder.Services.AddTransient<TrainingDetails>();   //okay to be created then destroyed 
+            builder.Services.AddTransient<TrainingDetailViewModel>();
+
+            builder.Services.AddScoped<ViewModel>();    //keep this around as long as it is needed (by children) to avoid errors
             return builder.Build();
         }
     }

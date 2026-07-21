@@ -1,33 +1,29 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:vm="clr-namespace:HealthSupreme.ViewModels"
+             xmlns:vm="clr-namespace:HealthSupreme.Models"
              xmlns:models="clr-namespace:HealthSupreme.Models"
              x:Class="HealthSupreme.AddTraining"
-             Loaded="ContentPage_Loaded"             x:DataType="vm:TrainingViewModel">
+             Loaded="ContentPage_Loaded"             
+             x:DataType="vm:TrainingViewModel">
     <Grid RowDefinitions="100,*"
-          ColumnDefinitions=".75*, .25*"
-          RowSpacing="10" ColumnSpacing="10">
+          RowSpacing="10">
         <Image Grid.ColumnSpan="2"
                Source="workout_icon.png"/>
         <!-- place CollectionView in row 1 (second row); your original used Grid.Row="2" but grid has only 2 rows -->
         <CollectionView Grid.Row="1" Grid.ColumnSpan="2" ItemsSource="{Binding Exercises}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Exercise">
-                    <SwipeView>
-                        <SwipeView.RightItems>
-                            <SwipeItems>
-                                <!-- add swipe items here -->
-                            </SwipeItems>
-                        </SwipeView.RightItems>
-                        <Grid Padding="5">
-                            <Frame>
-                                <Label Text="{Binding Name}" FontSize="24"/>
-                                <ImageButton Source="plus.png" 
-                                             Command=""/>
-                            </Frame>
-                        </Grid>
-                    </SwipeView>
+                    <Grid Padding="5"
+                              ColumnDefinitions=".90*,.10*"
+                              ColumnSpacing="5">
+                        <Label Text="{Binding Name}" FontSize="24"/>
+                        <ImageButton Source="plus.png" 
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TrainingViewModel}}, Path=SwitchToCommand}"
+                                        CommandParameter="TrainingDetails"
+                                        Grid.Column="1" HeightRequest="32"  WidthRequest="32"
+                                        Padding="5,5,5,10"/>
+                    </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
