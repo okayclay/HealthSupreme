@@ -11,18 +11,16 @@
         <Image Grid.ColumnSpan="2"
                Source="workout_icon.png"/>
         <!-- place CollectionView in row 1 (second row); your original used Grid.Row="2" but grid has only 2 rows -->
-        <CollectionView Grid.Row="1" Grid.ColumnSpan="2" ItemsSource="{Binding Exercises}">
+        <CollectionView Grid.Row="1" Grid.ColumnSpan="2" ItemsSource="{Binding Exercises}" SelectionMode="None">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Exercise">
                     <Grid Padding="5"
                               ColumnDefinitions=".90*,.10*"
                               ColumnSpacing="5">
                         <Label Text="{Binding Name}" FontSize="24"/>
-                        <ImageButton Source="plus.png" 
-                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TrainingViewModel}}, Path=SwitchToCommand}"
-                                        CommandParameter="TrainingDetails"
-                                        Grid.Column="1" HeightRequest="32"  WidthRequest="32"
-                                        Padding="5,5,5,10"/>
+                        <ImageButton Source="plus.png"
+                                     Command="{Binding Source={RelativeSource AncestorType={x:Type models:TrainingViewModel}}, Path=SwitchToDetailsCommand}"
+                                     Grid.Column="1" HeightRequest="32" WidthRequest="32" Padding="5,5,5,10"/>
                     </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>

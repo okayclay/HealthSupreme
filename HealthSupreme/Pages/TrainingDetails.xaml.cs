@@ -3,9 +3,8 @@ using HealthSupreme.Models;
 
 public partial class TrainingDetails : ContentPage
 {
-	public TrainingDetails(ViewModel vm)
+	public TrainingDetails()
 	{
 		InitializeComponent();
-		BindingContext = vm;
-	}
+    }
 }

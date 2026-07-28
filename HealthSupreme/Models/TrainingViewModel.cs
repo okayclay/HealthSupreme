@@ -2,6 +2,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Diagnostics;
+using HealthSupreme.Pages;
 
 namespace HealthSupreme.Models
 {
@@ -71,11 +72,11 @@ namespace HealthSupreme.Models
         }
 
         [RelayCommand]
-        async Task SwitchTo(string s)
+        async Task SwitchToDetails(string s)
         {
             try
             {
-                await Shell.Current.GoToAsync(s);
+                await Shell.Current.GoToAsync(nameof(TrainingDetails));
             }
             catch (Exception ex)
             {

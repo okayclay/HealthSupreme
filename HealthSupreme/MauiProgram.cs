@@ -22,8 +22,7 @@ namespace HealthSupreme
             builder.Services.AddSingleton<AddTraining>();
             builder.Services.AddSingleton<TrainingViewModel>();
 
-            builder.Services.AddTransient<TrainingDetails>();   //okay to be created then destroyed 
-            builder.Services.AddTransient<TrainingDetailViewModel>();
+            builder.Services.AddTransient<TrainingDetails>();   //okay to be created then destroyed
 
             builder.Services.AddScoped<ViewModel>();    //keep this around as long as it is needed (by children) to avoid errors
             return builder.Build();
