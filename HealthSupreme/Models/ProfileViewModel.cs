@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CommunityToolkit.Mvvm.Input;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,6 +7,7 @@ namespace HealthSupreme.Models
 {
     public class ProfileViewModel : ViewModel
     {
+        //user information
         public enum Gender
         {
             Male,
@@ -14,25 +16,35 @@ namespace HealthSupreme.Models
         }
 
         string _name;
-        public string Name          {  get  { return _name; }       set { _name = value;        OnPropertyChanged("Name"); } }
+        public string Name { get { return _name; } set { _name = value; OnPropertyChanged("Name"); } }
 
         Gender _gender;
-        public Gender UserGender    { get   { return _gender; }     set { _gender = value;      OnPropertyChanged("Gender"); } }
+        public Gender UserGender { get { return _gender; } set { _gender = value; OnPropertyChanged("Gender"); } }
 
         double _weight;
-        public double Weight        { get   { return _weight; }     set { _weight = value;      OnPropertyChanged("Weight"); } }
+        public double Weight { get { return _weight; } set { _weight = value; OnPropertyChanged("Weight"); } }
 
         double _height;
-        public double Height        { get   { return _height; }     set { _height = value;      OnPropertyChanged("Height"); } }
+        public double Height { get { return _height; } set { _height = value; OnPropertyChanged("Height"); } }
 
         DateTime _birthdate;
-        public DateTime Birthdate   {  get  { return _birthdate; }  set { _birthdate = value;   OnPropertyChanged("Birthdate"); } }
+        public DateTime Birthdate { get { return _birthdate; } set { _birthdate = value; OnPropertyChanged("Birthdate"); } }
 
         string _username;
-        public string Username      {  get { return _username; }    set { _username = value;    OnPropertyChanged("Username"); } }
+        public string Username { get { return _username; } set { _username = value; OnPropertyChanged("Username"); } }
+
+        //functionality
+        bool _editGender = false;
+        public bool EditingGender { get { return _editGender; } set { _editGender = value; OnPropertyChanged("EditGender"); } }
 
         public ProfileViewModel()
         {
+        }
+
+        [RelayCommand]
+        public void ToggleGenderPopup()
+        {
+            _editGender = !_editGender;
         }
     }
 }
