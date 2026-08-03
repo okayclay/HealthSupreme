@@ -1,0 +1,38 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace HealthSupreme.Models
+{
+    public class ProfileViewModel : ViewModel
+    {
+        public enum Gender
+        {
+            Male,
+            Female,
+            NonBinary
+        }
+
+        string _name;
+        public string Name          {  get  { return _name; }       set { _name = value;        OnPropertyChanged("Name"); } }
+
+        Gender _gender;
+        public Gender UserGender    { get   { return _gender; }     set { _gender = value;      OnPropertyChanged("Gender"); } }
+
+        double _weight;
+        public double Weight        { get   { return _weight; }     set { _weight = value;      OnPropertyChanged("Weight"); } }
+
+        double _height;
+        public double Height        { get   { return _height; }     set { _height = value;      OnPropertyChanged("Height"); } }
+
+        DateTime _birthdate;
+        public DateTime Birthdate   {  get  { return _birthdate; }  set { _birthdate = value;   OnPropertyChanged("Birthdate"); } }
+
+        string _username;
+        public string Username      {  get { return _username; }    set { _username = value;    OnPropertyChanged("Username"); } }
+
+        public ProfileViewModel()
+        {
+        }
+    }
+}

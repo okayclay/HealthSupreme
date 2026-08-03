@@ -2,7 +2,10 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="HealthSupreme.Profile"
-             Title="Profile">
+             Title="Profile"
+             xmlns:vm="clr-namespace:HealthSupreme.Models"
+             xmlns:models="clr-namespace:HealthSupreme.Models"       
+             x:DataType="vm:ProfileViewModel">
     <VerticalStackLayout
         Padding="20"
         VerticalOptions="Center">
@@ -10,5 +13,9 @@
             Text="Profile Page"
             FontSize="32"
             HorizontalOptions="Center" />
+        <Entry Placeholder="Username" x:Name="uNameTxt" Text="{Binding Username, Mode=OneWayToSource}"/>
+        <Entry Placeholder="Name" x:Name="nameTxt" Text="{Binding Name, Mode=OneWayToSource}"/>
+        <Entry Placeholder="Gender" x:Name="genderPicker" Focused="genderPicker_Focused"/>
+        <Picker/>
     </VerticalStackLayout>
 </ContentPage>

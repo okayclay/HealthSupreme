@@ -23,6 +23,7 @@ namespace HealthSupreme
             builder.Services.AddSingleton<TrainingViewModel>();
 
             builder.Services.AddSingleton<Profile>();
+            builder.Services.AddSingleton<ProfileViewModel>();
 
             builder.Services.AddTransient<TrainingDetails>();   //okay to be created then destroyed
 

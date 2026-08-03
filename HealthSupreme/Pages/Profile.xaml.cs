@@ -6,4 +6,9 @@ public partial class Profile : ContentPage
 	{
 		InitializeComponent();
 	}
+
+    private void genderPicker_Focused(object sender, FocusEventArgs e)
+    {
+
+    }
 }
