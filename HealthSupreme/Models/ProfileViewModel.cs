@@ -27,8 +27,19 @@ namespace HealthSupreme.Models
         double _height;
         public double Height { get { return _height; } set { _height = value; OnPropertyChanged("Height"); } }
 
-        DateTime _birthdate;
-        public DateTime Birthdate { get { return _birthdate; } set { _birthdate = value; OnPropertyChanged("Birthdate"); } }
+        DateTime? _birthdate;
+        public DateTime? Birthdate 
+        { 
+            get 
+            { 
+                return _birthdate; 
+            } 
+            set 
+            { 
+                SetDate(value); 
+                OnPropertyChanged("Birthdate"); 
+            } 
+        }
 
         string _username;
         public string Username { get { return _username; } set { _username = value; OnPropertyChanged("Username"); } }
@@ -42,9 +53,9 @@ namespace HealthSupreme.Models
         }
 
         [RelayCommand]
-        public void ToggleGenderPopup()
+        public void SetDate(DateTime? date)
         {
-            EditingGender = !EditingGender;
+            _birthdate = date;
         }
     }
 }

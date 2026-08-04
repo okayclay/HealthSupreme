@@ -6,6 +6,7 @@
              xmlns:vm="clr-namespace:HealthSupreme.Models"
              xmlns:models="clr-namespace:HealthSupreme.Models"
              x:DataType="vm:ProfileViewModel"
+             xmlns:picker="clr-namespace:Syncfusion.Maui.Picker;assembly=Syncfusion.Maui.Picker"
              Loaded="ContentPage_Loaded">
     <VerticalStackLayout
         Padding="20"
@@ -25,5 +26,12 @@
                 </x:Array>
             </Picker.ItemsSource>
         </Picker>
+        <Entry Placeholder="Birthdate" Text="{Binding Birthdate, StringFormat='{0:MM/dd/yyyy}'}" Focused="Entry_Focused" x:Name="birthdateTxt"/>
+        <picker:SfDatePicker x:Name="datePicker" IsVisible="Collapse" OkButtonClicked="datePicker_OkButtonClicked" CancelButtonClicked="datePicker_CancelButtonClicked">
+            <picker:SfDatePicker.FooterView >
+                <picker:PickerFooterView Height="40" OkButtonText="OK" ShowOkButton="True" CancelButtonText="Cancel"/>
+            </picker:SfDatePicker.FooterView>
+        </picker:SfDatePicker>
+        <Entry Placeholder="Weight" Text="{Binding Weight, StringFormat='{}{0:N1} lbs', Mode=OneWayToSource}" Keyboard="Numeric"/>
     </VerticalStackLayout>
 </ContentPage>

@@ -2,6 +2,7 @@
 using CommunityToolkit.Maui;
 using HealthSupreme.Models;
 using HealthSupreme.Pages;
+using Syncfusion.Maui.Core.Hosting;
 
 namespace HealthSupreme
 {
@@ -18,6 +19,8 @@ namespace HealthSupreme
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
+
+            builder.ConfigureSyncfusionCore();
 
             builder.Services.AddSingleton<AddTraining>();
             builder.Services.AddSingleton<TrainingViewModel>();
