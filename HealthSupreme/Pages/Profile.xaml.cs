@@ -6,4 +6,9 @@ public partial class Profile : ContentPage
 	{
 		InitializeComponent();
 	}
+
+    private void ContentPage_Loaded(object sender, EventArgs e)
+    {
+		this.BindingContext = new Models.ProfileViewModel();
+    }
 }

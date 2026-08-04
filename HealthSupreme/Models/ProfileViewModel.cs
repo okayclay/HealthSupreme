@@ -5,7 +5,7 @@ using System.Text;
 
 namespace HealthSupreme.Models
 {
-    public class ProfileViewModel : ViewModel
+    public partial class ProfileViewModel : ViewModel
     {
         //user information
         public enum Gender
@@ -44,7 +44,7 @@ namespace HealthSupreme.Models
         [RelayCommand]
         public void ToggleGenderPopup()
         {
-            _editGender = !_editGender;
+            EditingGender = !EditingGender;
         }
     }
 }

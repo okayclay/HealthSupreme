@@ -4,9 +4,9 @@
              x:Class="HealthSupreme.Profile"
              Title="Profile"
              xmlns:vm="clr-namespace:HealthSupreme.Models"
-             xmlns:models="clr-namespace:HealthSupreme.Models" 
-             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
-             x:DataType="vm:ProfileViewModel">
+             xmlns:models="clr-namespace:HealthSupreme.Models"
+             x:DataType="vm:ProfileViewModel"
+             Loaded="ContentPage_Loaded">
     <VerticalStackLayout
         Padding="20"
         VerticalOptions="Center">
@@ -16,13 +16,14 @@
             HorizontalOptions="Center" />
         <Entry Placeholder="Username" x:Name="uNameTxt" Text="{Binding Username, Mode=OneWayToSource}"/>
         <Entry Placeholder="Name" x:Name="nameTxt" Text="{Binding Name, Mode=OneWayToSource}"/>
-        <Entry Placeholder="Gender" x:Name="genderTxt">
-            <Entry.Behaviors>
-                <toolkit:EventToCommandBehavior EventName="Focused" Command="{Binding ToggleGenderPopupCommand}"/>
-                <toolkit:EventToCommandBehavior EventName="Unfocused" Command="{Binding ToggleGenderPopupCommand}"/>
-            </Entry.Behaviors>
-        </Entry>
-        <Picker x:Name="GenderPicker">
+        <Picker x:Name="genderPicker" SelectedItem="{Binding UserGender, Mode=OneWayToSource}" Title="Gender">
+            <Picker.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>Male</x:String>
+                    <x:String>Female</x:String>
+                    <x:String>Non-Binary</x:String>
+                </x:Array>
+            </Picker.ItemsSource>
         </Picker>
     </VerticalStackLayout>
 </ContentPage>
