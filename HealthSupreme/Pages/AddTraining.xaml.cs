@@ -9,6 +9,6 @@ public partial class AddTraining : ContentPage
 
     private void ContentPage_Loaded(object sender, EventArgs e)
     {
-		this.BindingContext = new Models.TrainingViewModel();
+		this.BindingContext = Utility.TrainingVM;
     }
 }

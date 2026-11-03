@@ -7,7 +7,8 @@
              xmlns:models="clr-namespace:HealthSupreme.Models"
              x:DataType="vm:ProfileViewModel"
              xmlns:picker="clr-namespace:Syncfusion.Maui.Picker;assembly=Syncfusion.Maui.Picker"
-             Loaded="ContentPage_Loaded">
+             Loaded="ContentPage_Loaded"
+             Disappearing="ContentPage_Disappearing">
     <VerticalStackLayout
         Padding="20"
         VerticalOptions="Center">

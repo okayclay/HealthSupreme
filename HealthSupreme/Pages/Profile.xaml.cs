@@ -11,7 +11,7 @@ public partial class Profile : ContentPage
 
     private void ContentPage_Loaded(object sender, EventArgs e)
     {
-        vm = new Models.ProfileViewModel();
+        vm = Utility.ProfileVM;
         this.BindingContext = vm;
 
 		SetLimits();
@@ -45,5 +45,10 @@ public partial class Profile : ContentPage
     private void datePicker_CancelButtonClicked(object sender, EventArgs e)
     {
         datePicker.IsVisible = false;
+    }
+
+    private void ContentPage_Disappearing(object sender, EventArgs e)
+    {
+        Utility.ProfileVM.SaveProfile();
     }
 }

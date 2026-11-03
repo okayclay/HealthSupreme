@@ -1,12 +1,15 @@
 ﻿using CommunityToolkit.Mvvm.Input;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using SQLite;
+using System.Text.Json;
 
 namespace HealthSupreme.Models
 {
+    [Table("User")]
     public partial class ProfileViewModel : ViewModel
     {
+        [PrimaryKey, AutoIncrement]
+        public int ID { get; set; }
+
         //user information
         public enum Gender
         {
@@ -42,6 +45,8 @@ namespace HealthSupreme.Models
         }
 
         string _username;
+
+        [SQLite.MaxLength(250), Unique]
         public string Username { get { return _username; } set { _username = value; OnPropertyChanged("Username"); } }
 
         //functionality
@@ -56,6 +61,22 @@ namespace HealthSupreme.Models
         public void SetDate(DateTime? date)
         {
             _birthdate = date;
+        }
+
+        public void LoadProfile()
+        {
+            string savedData = Preferences.Default.Get("key", string.Empty);
+            if (!string.IsNullOrEmpty(savedData))
+            {
+                ProfileViewModel loaded = JsonSerializer.Deserialize<ProfileViewModel>(savedData);
+            }
+        }
+
+        public void SaveProfile()
+        {
+            var profile = Utility.ProfileVM;
+            string dataStr = JsonSerializer.Serialize(profile);
+            Preferences.Default.Set("key", dataStr);
         }
     }
 }

@@ -4,7 +4,7 @@
              xmlns:vm="clr-namespace:HealthSupreme.Models"
              xmlns:models="clr-namespace:HealthSupreme.Models"
              x:Class="HealthSupreme.AddTraining"
-             Loaded="ContentPage_Loaded"             
+             Loaded="ContentPage_Loaded"        
              x:DataType="vm:TrainingViewModel">
     <Grid RowDefinitions="100,*"
           RowSpacing="10">
