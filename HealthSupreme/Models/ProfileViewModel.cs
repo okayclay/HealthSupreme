@@ -1,13 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.Input;
-using SQLite;
 using System.Text.Json;
 
 namespace HealthSupreme.Models
 {
-    [Table("User")]
     public partial class ProfileViewModel : ViewModel
     {
-        [PrimaryKey, AutoIncrement]
         public int ID { get; set; }
 
         //user information
@@ -46,7 +43,6 @@ namespace HealthSupreme.Models
 
         string _username;
 
-        [SQLite.MaxLength(250), Unique]
         public string Username { get { return _username; } set { _username = value; OnPropertyChanged("Username"); } }
 
         //functionality
