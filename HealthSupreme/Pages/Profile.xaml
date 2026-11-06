@@ -16,9 +16,9 @@
             Text="Profile Page"
             FontSize="32"
             HorizontalOptions="Center" />
-        <Entry Placeholder="Username" x:Name="uNameTxt" Text="{Binding Username, Mode=OneWayToSource}"/>
-        <Entry Placeholder="Name" x:Name="nameTxt" Text="{Binding Name, Mode=OneWayToSource}"/>
-        <Picker x:Name="genderPicker" SelectedItem="{Binding UserGender, Mode=OneWayToSource}" Title="Gender">
+        <Entry Placeholder="Username" x:Name="uNameTxt" Text="{Binding Username, Mode=TwoWay}"/>
+        <Entry Placeholder="Name" x:Name="nameTxt" Text="{Binding Name, Mode=TwoWay}"/>
+        <Picker x:Name="genderPicker" SelectedItem="{Binding UserGender, Mode=TwoWay}" Title="Gender">
             <Picker.ItemsSource>
                 <x:Array Type="{x:Type x:String}">
                     <x:String>Male</x:String>
@@ -33,6 +33,6 @@
                 <picker:PickerFooterView Height="40" OkButtonText="OK" ShowOkButton="True" CancelButtonText="Cancel"/>
             </picker:SfDatePicker.FooterView>
         </picker:SfDatePicker>
-        <Entry Placeholder="Weight" Text="{Binding Weight, StringFormat='{}{0:N1} lbs', Mode=OneWayToSource}" Keyboard="Numeric"/>
+        <Entry Placeholder="Weight" Text="{Binding Weight, StringFormat='{}{0:N1} lbs', Mode=TwoWay}" Keyboard="Numeric"/>
     </VerticalStackLayout>
 </ContentPage>

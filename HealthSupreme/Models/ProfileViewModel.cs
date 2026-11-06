@@ -65,6 +65,16 @@ namespace HealthSupreme.Models
             if (!string.IsNullOrEmpty(savedData))
             {
                 ProfileViewModel loaded = JsonSerializer.Deserialize<ProfileViewModel>(savedData);
+
+                if(loaded != null)
+                {
+                    //set the data
+                    Username = loaded._username;
+                    Name = loaded._name;
+                    UserGender = loaded._gender;
+                    Birthdate = loaded._birthdate;
+                    Weight = loaded._weight;
+                }
             }
         }
 

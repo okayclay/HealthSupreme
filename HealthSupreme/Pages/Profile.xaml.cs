@@ -15,6 +15,7 @@ public partial class Profile : ContentPage
         this.BindingContext = vm;
 
 		SetLimits();
+        vm.LoadProfile();
     }
 
 	private void SetLimits()
