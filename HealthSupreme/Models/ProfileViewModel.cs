@@ -1,5 +1,5 @@
-﻿using CommunityToolkit.Mvvm.Input;
-using System.Text.Json;
+﻿using System.Text.Json;
+using CommunityToolkit.Mvvm.Input;
 
 namespace HealthSupreme.Models
 {
@@ -24,8 +24,8 @@ namespace HealthSupreme.Models
         double _weight;
         public double Weight { get { return _weight; } set { _weight = value; OnPropertyChanged("Weight"); } }
 
-        double _height;
-        public double Height { get { return _height; } set { _height = value; OnPropertyChanged("Height"); } }
+        int _height; //all in inches, yay math
+        public int Height { get { return _height; } set { _height = value; OnPropertyChanged("Height"); } }
 
         DateTime? _birthdate;
         public DateTime? Birthdate 
@@ -74,6 +74,7 @@ namespace HealthSupreme.Models
                     UserGender = loaded._gender;
                     Birthdate = loaded._birthdate;
                     Weight = loaded._weight;
+                    Height = loaded._height;
                 }
             }
         }
